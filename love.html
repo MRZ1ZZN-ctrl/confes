@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Easiest Decision Ever</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for the cursor follower and page transitions */
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow: hidden; /* Prevent body scroll */
+            background-color: #f7f3f9; /* Soft background */
+            cursor: none; /* Hide default cursor */
+        }
+        
+        .cursor-follower {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background-color: #e91e63; /* Pink heart color */
+            border-radius: 50%;
+            pointer-events: none; /* Allows clicks to pass through */
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s ease-out, background-color 0.2s;
+            z-index: 9999;
+            box-shadow: 0 0 10px rgba(233, 30, 99, 0.7);
+        }
+        
+        /* Optional: Change shape on hover for interactive elements */
+        .interactive-hover .cursor-follower {
+            transform: translate(-50%, -50%) scale(1.5);
+            background-color: #9c27b0; /* Purple on hover */
+        }
+
+        /* Styling for the chase button */
+        #no-button {
+            position: absolute;
+            transition: none; /* Important: Disable transition for instant jump */
+            user-select: none;
+            cursor: none !important; /* Hide custom cursor when over the button to make it feel more elusive */
+        }
+        
+        .page {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+            min-height: 100vh;
+        }
+
+        .page.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        /* Custom scrollbar for better aesthetics */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #e91e63;
+            border-radius: 4px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f7f3f9;
+        }
+    </style>
+</head>
+<body class="custom-scrollbar">
+
+    <!-- 1. Custom Cursor Follower -->
+    <div class="cursor-follower" id="cursor-follower"></div>
+
+    <!-- Main App Container -->
+    <div id="app" class="w-full h-full">
+
+        <!-- Page 1: The Proposal -->
+        <div id="page-1" class="page active flex items-center justify-center text-center p-4">
+            <div class="bg-white p-8 md:p-12 rounded-3xl shadow-2xl max-w-lg w-full transform transition duration-500 hover:scale-[1.01]">
+                <h1 class="text-4xl md:text-5xl font-extrabold text-[#9c27b0] mb-6 animate-pulse">
+                    A Very Important Question
+                </h1>
+                <p class="text-2xl md:text-3xl text-gray-700 mb-10">
+                    Will you make me the happiest person and be my girlfriend?
+                </p>
+                
+                <div id="button-container" class="relative h-48 flex items-center justify-center">
+                    
+                    <!-- The "Yes" Button (Easy Click) -->
+                    <button onclick="nextPage(2)"
+                        class="yes-button bg-[#e91e63] text-white text-xl md:text-2xl font-bold py-4 px-8 rounded-full shadow-lg hover:bg-[#c2185b] focus:outline-none focus:ring-4 focus:ring-[#e91e63] focus:ring-opacity-50 transition duration-300 transform hover:scale-105 mr-4"
+                        >
+                        💖 Yes, I do 💖
+                    </button>
+
+                    <!-- The "No" Button (The Chase) -->
+                    <button id="no-button"
+                        onmouseover="handleChase(event)"
+                        class="bg-gray-300 text-gray-700 text-sm py-2 px-4 rounded-full shadow-md hover:bg-gray-400 absolute transition-all duration-100 ease-in-out"
+                        style="top: 50%; left: 65%;"
+                    >
+                        No, leave me alone
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 2: Date Scheduling -->
+        <div id="page-2" class="page flex items-center justify-center p-4">
+            <div class="bg-white p-8 md:p-12 rounded-3xl shadow-2xl max-w-xl w-full">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-[#9c27b0] mb-6">
+                    Let's Plan Our First Official Date!
+                </h2>
+                <p class="text-gray-600 mb-8">
+                    Pick a perfect date, time, and theme for our celebration.
+                </p>
+
+                <div class="space-y-6">
+                    <!-- Date and Time -->
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <div class="w-full sm:w-1/2">
+                            <label for="date-input" class="block text-sm font-medium text-gray-700 mb-2">Date</label>
+                            <input type="date" id="date-input" required class="w-full p-3 border-2 border-gray-300 rounded-xl focus:border-[#e91e63] focus:ring focus:ring-[#e91e63] focus:ring-opacity-20 transition duration-150">
+                        </div>
+                        <div class="w-full sm:w-1/2">
+                            <label for="time-input" class="block text-sm font-medium text-gray-700 mb-2">Time</label>
+                            <input type="time" id="time-input" required class="w-full p-3 border-2 border-gray-300 rounded-xl focus:border-[#e91e63] focus:ring focus:ring-[#e91e63] focus:ring-opacity-20 transition duration-150">
+                        </div>
+                    </div>
+
+                    <!-- Theme Selection (Image/Text) -->
+                    <div class="mt-8">
+                        <span class="block text-sm font-medium text-gray-700 mb-3">Choose Our Vibe:</span>
+                        <div class="grid grid-cols-3 gap-4">
+                            <!-- Theme Option 1: Pizza Night -->
+                            <label class="theme-option flex flex-col items-center p-4 border-2 border-gray-300 rounded-xl cursor-pointer hover:border-[#e91e63] transition duration-200 has-[:checked]:border-4 has-[:checked]:border-[#e91e63] has-[:checked]:bg-[#fce4ec]">
+                                <input type="radio" name="theme" value="Pizza Night" data-emoji="🍕" class="hidden" checked>
+                                <img src="https://placehold.co/100x100/f0f0f0/333?text=Pizza" onerror="this.onerror=null;this.src='https://placehold.co/100x100/fce4ec/e91e63?text=🍕'" alt="Pizza" class="w-20 h-20 rounded-lg object-cover mb-2">
+                                <span class="text-sm font-semibold text-gray-800">Pizza & Chill</span>
+                            </label>
+
+                            <!-- Theme Option 2: London Trip (Future Plan) -->
+                            <label class="theme-option flex flex-col items-center p-4 border-2 border-gray-300 rounded-xl cursor-pointer hover:border-[#e91e63] transition duration-200 has-[:checked]:border-4 has-[:checked]:border-[#e91e63] has-[:checked]:bg-[#fce4ec]">
+                                <input type="radio" name="theme" value="London Adventure" data-emoji="🇬🇧" class="hidden">
+                                <img src="https://placehold.co/100x100/f0f0f0/333?text=London" onerror="this.onerror=null;this.src='https://placehold.co/100x100/fce4ec/e91e63?text=🇬🇧'" alt="London" class="w-20 h-20 rounded-lg object-cover mb-2">
+                                <span class="text-sm font-semibold text-gray-800">Dream London Trip</span>
+                            </label>
+
+                            <!-- Theme Option 3: Movie Night -->
+                            <label class="theme-option flex flex-col items-center p-4 border-2 border-gray-300 rounded-xl cursor-pointer hover:border-[#e91e63] transition duration-200 has-[:checked]:border-4 has-[:checked]:border-[#e91e63] has-[:checked]:bg-[#fce4ec]">
+                                <input type="radio" name="theme" value="Movie Night" data-emoji="🎬" class="hidden">
+                                <img src="https://placehold.co/100x100/f0f0f0/333?text=Movie" onerror="this.onerror=null;this.src='https://placehold.co/100x100/fce4ec/e91e63?text=🎬'" alt="Movie" class="w-20 h-20 rounded-lg object-cover mb-2">
+                                <span class="text-sm font-semibold text-gray-800">Cozy Movie Night</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Continue Button -->
+                    <button onclick="scheduleDate()"
+                        class="w-full bg-[#9c27b0] text-white text-xl font-bold py-3 rounded-full shadow-lg hover:bg-[#8e24aa] focus:outline-none focus:ring-4 focus:ring-[#9c27b0] focus:ring-opacity-50 transition duration-300 transform hover:scale-[1.01] mt-6"
+                        >
+                        Confirm Our Date!
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 3: Schedule Confirmation -->
+        <div id="page-3" class="page flex items-center justify-center p-4">
+            <div id="date-card-container" class="max-w-md w-full">
+                <!-- Content will be injected here by JavaScript -->
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // State management
+        let currentPage = 1;
+        const app = document.getElementById('app');
+        const cursorFollower = document.getElementById('cursor-follower');
+        let scheduleData = {};
+
+        // --- Core Functions ---
+
+        /**
+         * Navigates to the next page and handles visibility.
+         * @param {number} pageNum The page number to navigate to (1, 2, or 3).
+         */
+        function nextPage(pageNum) {
+            if (pageNum < 1 || pageNum > 3) return;
+
+            // Remove active class from all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // Add active class to the target page
+            const targetPage = document.getElementById(`page-${pageNum}`);
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+
+            currentPage = pageNum;
+        }
+
+        /**
+         * Handles the movement of the custom cursor follower.
+         * @param {MouseEvent} e The mouse event object.
+         */
+        document.addEventListener('mousemove', (e) => {
+            cursorFollower.style.left = `${e.clientX}px`;
+            cursorFollower.style.top = `${e.clientY}px`;
+            
+            // Check if the cursor is over an interactive element
+            const target = e.target.closest('button, a, input, label');
+            if (target && target.id !== 'no-button') {
+                app.classList.add('interactive-hover');
+            } else {
+                app.classList.remove('interactive-hover');
+            }
+        });
+
+        // --- Page 1 Logic (The Chase) ---
+
+        /**
+         * Makes the "No" button jump to a random position within its container.
+         * @param {MouseEvent} e The mouse event object.
+         */
+        function handleChase(e) {
+            const button = e.currentTarget;
+            const container = document.getElementById('button-container');
+            if (!container) return;
+
+            // Get container dimensions
+            const containerRect = container.getBoundingClientRect();
+            const containerWidth = containerRect.width;
+            const containerHeight = containerRect.height;
+            
+            // Get button dimensions
+            const buttonRect = button.getBoundingClientRect();
+            const buttonWidth = buttonRect.width;
+            const buttonHeight = buttonRect.height;
+
+            // Calculate safe boundaries for the new position (in percentage of container)
+            const padding = 10; // 10% safety margin from edges
+
+            // Calculate new random position (using percentage for responsiveness)
+            // Left: between 10% and (100% - buttonWidth_in_percent - 10%)
+            const newLeft = padding + Math.random() * (100 - (buttonWidth / containerWidth * 100) - 2 * padding);
+            // Top: between 10% and (100% - buttonHeight_in_percent - 10%)
+            const newTop = padding + Math.random() * (100 - (buttonHeight / containerHeight * 100) - 2 * padding);
+            
+            // Apply new position
+            button.style.left = `${newLeft}%`;
+            button.style.top = `${newTop}%`;
+        }
+
+
+        // --- Page 2 Logic (Scheduling) ---
+
+        /**
+         * Collects date, time, and theme data and moves to Page 3.
+         */
+        function scheduleDate() {
+            const dateInput = document.getElementById('date-input').value;
+            const timeInput = document.getElementById('time-input').value;
+            const selectedThemeRadio = document.querySelector('input[name="theme"]:checked');
+
+            if (!dateInput || !timeInput || !selectedThemeRadio) {
+                // Use a simple, non-alert UI message for missing info
+                displayMessage("Please select a date, time, and theme!", 'error');
+                return;
+            }
+
+            const theme = selectedThemeRadio.value;
+            const emoji = selectedThemeRadio.getAttribute('data-emoji');
+            
+            // Store the data
+            scheduleData = {
+                date: new Date(dateInput).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }),
+                time: convertTo12Hour(timeInput),
+                theme: theme,
+                emoji: emoji,
+                id: crypto.randomUUID().substring(0, 8), // Simple unique ID
+            };
+
+            renderDateCard();
+            nextPage(3);
+        }
+
+        /**
+         * Converts 24h time format (HH:MM) to 12h format (h:MM AM/PM).
+         * @param {string} time24h Time string in HH:MM format.
+         * @returns {string} Time string in h:MM AM/PM format.
+         */
+        function convertTo12Hour(time24h) {
+            const [hour, minute] = time24h.split(':');
+            const h = parseInt(hour, 10);
+            const period = h >= 12 ? 'PM' : 'AM';
+            const h12 = h % 12 || 12;
+            return `${h12}:${minute} ${period}`;
+        }
+
+        /**
+         * Simple message display (replacing alert)
+         * @param {string} msg The message to display.
+         * @param {string} type 'error' or 'success'
+         */
+        function displayMessage(msg, type) {
+            let messageBox = document.getElementById('temp-message');
+            if (!messageBox) {
+                messageBox = document.createElement('div');
+                messageBox.id = 'temp-message';
+                messageBox.className = 'fixed top-4 right-4 p-4 rounded-xl shadow-lg text-white font-semibold transition-opacity duration-300 opacity-0 z-[10000]';
+                document.body.appendChild(messageBox);
+            }
+
+            messageBox.textContent = msg;
+            messageBox.className = messageBox.className.replace(/bg-red-500|bg-green-500/, '');
+            
+            if (type === 'error') {
+                messageBox.classList.add('bg-red-500');
+            } else {
+                messageBox.classList.add('bg-green-500');
+            }
+
+            // Show and then hide
+            messageBox.classList.remove('opacity-0');
+            messageBox.classList.add('opacity-100');
+            setTimeout(() => {
+                messageBox.classList.remove('opacity-100');
+                messageBox.classList.add('opacity-0');
+            }, 3000);
+        }
+
+        // --- Page 3 Logic (Display Card) ---
+
+        /**
+         * Renders the final date confirmation card.
+         */
+        function renderDateCard() {
+            const container = document.getElementById('date-card-container');
+            if (!container) return;
+
+            // Simple Card UI using Tailwind
+            container.innerHTML = `
+                <div class="bg-white p-8 md:p-12 rounded-3xl shadow-2xl w-full text-center">
+                    <div class="text-7xl mb-4">${scheduleData.emoji}</div>
+                    <h2 class="text-4xl font-extrabold text-[#e91e63] mb-2">
+                        Official Date Scheduled!
+                    </h2>
+                    <p class="text-lg text-gray-700 mb-8">
+                        Congratulations! We're officially dating and have a date locked in.
+                    </p>
+
+                    <div class="bg-purple-50 p-6 rounded-2xl border-4 border-[#9c27b0] text-left space-y-4">
+                        <div class="flex justify-between items-center border-b pb-2 border-purple-200">
+                            <span class="text-md font-medium text-gray-600">Theme</span>
+                            <span class="text-xl font-bold text-[#9c27b0]">${scheduleData.theme}</span>
+                        </div>
+                        <div class="flex justify-between items-center border-b pb-2 border-purple-200">
+                            <span class="text-md font-medium text-gray-600">Date</span>
+                            <span class="text-xl font-bold text-gray-800">${scheduleData.date}</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-md font-medium text-gray-600">Time</span>
+                            <span class="text-xl font-bold text-gray-800">${scheduleData.time}</span>
+                        </div>
+                    </div>
+                    
+                    <button onclick="copyToClipboard('${JSON.stringify(scheduleData).replace(/'/g, "\\'")}')"
+                        class="mt-8 w-full bg-[#e91e63] text-white text-lg font-bold py-3 rounded-full shadow-md hover:bg-[#c2185b] transition duration-300 transform hover:scale-[1.01]"
+                    >
+                        Share Schedule Details
+                    </button>
+                    <p class="text-xs text-gray-400 mt-2">ID: ${scheduleData.id}</p>
+                </div>
+            `;
+        }
+
+        /**
+         * Copies the schedule data to the clipboard.
+         * @param {string} data The schedule data stringified.
+         */
+        function copyToClipboard(data) {
+            const textToCopy = `Our First Date Schedule:\nTheme: ${scheduleData.theme} ${scheduleData.emoji}\nDate: ${scheduleData.date}\nTime: ${scheduleData.time}\n(Unique ID: ${scheduleData.id})`;
+            
+            const tempInput = document.createElement('textarea');
+            tempInput.value = textToCopy;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            
+            try {
+                document.execCommand('copy');
+                displayMessage('Date details copied to clipboard!', 'success');
+            } catch (err) {
+                console.error('Failed to copy text: ', err);
+                displayMessage('Failed to copy. Try selecting the text manually!', 'error');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // Initial setup for the date input to prevent past dates
+        document.addEventListener('DOMContentLoaded', () => {
+            const dateInput = document.getElementById('date-input');
+            if (dateInput) {
+                const today = new Date();
+                const year = today.getFullYear();
+                const month = String(today.getMonth() + 1).padStart(2, '0');
+                const day = String(today.getDate()).padStart(2, '0');
+                dateInput.min = `${year}-${month}-${day}`;
+            }
+        });
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Tema Cinta</title>
+    <style>
+        /* Reset CSS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Comic Sans MS", cursive, sans-serif;
+            background: linear-gradient(135deg, #ffb7d5, #ff85a2);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+            color: #8a0c42;
+        }
+
+        .container {
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(146, 5, 68, 0.3);
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            z-index: -1;
+            background: linear-gradient(45deg, #ff9ecb, #ff7ba8, #ff5d8f, #ff9ecb);
+            background-size: 400% 400%;
+            border-radius: 25px;
+            animation: gradientShift 8s ease infinite;
+            filter: blur(5px);
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #ff4d8d;
+            text-shadow: 2px 2px 0px #fff;
+        }
+
+        .heart {
+            font-size: 2rem;
+            color: #ff4d8d;
+            display: inline-block;
+            animation: pulse 1.5s infinite;
+            margin: 0 5px;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .btn-main {
+            background: linear-gradient(to bottom, #ff85a2, #ff4d8d);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: "Comic Sans MS", cursive, sans-serif;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(146, 5, 68, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn-main:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(146, 5, 68, 0.4);
+        }
+
+        .btn-main:active {
+            transform: translateY(1px);
+        }
+
+        .question-container {
+            display: none;
+            margin-top: 30px;
+        }
+
+        .question {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            color: #8a0c42;
+        }
+
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            position: relative;
+        }
+
+        .btn-yes {
+            background: linear-gradient(to bottom, #7ee8fa, #2bcbba);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: "Comic Sans MS", cursive, sans-serif;
+            box-shadow: 0 5px 15px rgba(43, 203, 186, 0.3);
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(43, 203, 186, 0.4);
+        }
+
+        .btn-no {
+            background: linear-gradient(to bottom, #ff9a9e, #fad0c4);
+            color: #8a0c42;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: "Comic Sans MS", cursive, sans-serif;
+            box-shadow: 0 5px 15px rgba(255, 154, 158, 0.3);
+            transition: all 0.3s ease;
+            position: absolute;
+        }
+
+        .hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+
+        .heart-float {
+            position: absolute;
+            font-size: 1.5rem;
+            color: #ff4d8d;
+            opacity: 0;
+            animation: float 5s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100%) rotate(0deg);
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 500px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .question {
+                font-size: 1.3rem;
+            }
+            
+            .buttons-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn-no {
+                position: relative;
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Website <span class="heart">❤️</span> Cinta</h1>
+        <p>Klik tombol di bawah untuk melihat kejutan!</p>
+        
+        <button class="btn-main" id="mainBtn">Klik untuk lihat</button>
+        
+        <div class="question-container" id="questionContainer">
+            <p class="question">Maukah kamu jadi pacarku?</p>
+            <div class="buttons-container">
+                <button class="btn-yes" id="yesBtn">Iyaaal</button>
+                <button class="btn-no" id="noBtn">Gak dulu..</button>
+            </div>
+        </div>
+        
+        <div class="hearts" id="heartsContainer"></div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const mainBtn = document.getElementById('mainBtn');
+            const questionContainer = document.getElementById('questionContainer');
+            const noBtn = document.getElementById('noBtn');
+            const yesBtn = document.getElementById('yesBtn');
+            const heartsContainer = document.getElementById('heartsContainer');
+            
+            // Create floating hearts
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart-float');
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heartsContainer.appendChild(heart);
+            }
+            
+            // Show question when main button is clicked
+            mainBtn.addEventListener('click', function() {
+                questionContainer.style.display = 'block';
+                mainBtn.style.display = 'none';
+                
+                // Add some floating hearts animation
+                document.querySelectorAll('.heart-float').forEach(heart => {
+                    heart.style.animation = 'float 5s ease-in-out infinite';
+                });
+            });
+            
+            // Handle yes button click
+            yesBtn.addEventListener('click', function() {
+                alert('Yeay! ❤️ Aku sangat senang!');
+                createHeartsExplosion();
+            });
+            
+            // Make no button move away when hovered
+            noBtn.addEventListener('mouseover', function() {
+                moveButton(noBtn);
+            });
+            
+            // Function to move button randomly
+            function moveButton(button) {
+                const container = document.querySelector('.buttons-container');
+                const containerRect = container.getBoundingClientRect();
+                const buttonRect = button.getBoundingClientRect();
+                const yesBtnRect = yesBtn.getBoundingClientRect();
+                
+                const maxX = containerRect.width - buttonRect.width;
+                const maxY = containerRect.height - buttonRect.height;
+                
+                let newX, newY;
+                let attempts = 0;
+                const maxAttempts = 10;
+                
+                // Try to find a position that doesn't overlap with the yes button
+                do {
+                    newX = Math.floor(Math.random() * maxX);
+                    newY = Math.floor(Math.random() * maxY);
+                    attempts++;
+                    
+                    // Check if we're overlapping with the yes button
+                    const overlaps = (
+                        newX < yesBtnRect.right - containerRect.left && 
+                        newX + buttonRect.width > yesBtnRect.left - containerRect.left &&
+                        newY < yesBtnRect.bottom - containerRect.top && 
+                        newY + buttonRect.height > yesBtnRect.top - containerRect.top
+                    );
+                    
+                    // If we're not overlapping or we've tried too many times, break
+                    if (!overlaps || attempts >= maxAttempts) {
+                        break;
+                    }
+                } while (true);
+                
+                // Apply the new position with smooth transition
+                button.style.transition = 'all 0.5s ease';
+                button.style.left = newX + 'px';
+                button.style.top = newY + 'px';
+                
+                // Remove transition after movement to make it snappy for next hover
+                setTimeout(() => {
+                    button.style.transition = '';
+                }, 500);
+            }
+            
+            // Create hearts explosion animation
+            function createHeartsExplosion() {
+                for (let i = 0; i < 30; i++) {
+                    const heart = document.createElement('div');
+                    heart.classList.add('heart-float');
+                    heart.innerHTML = '❤️';
+                    heart.style.left = '50%';
+                    heart.style.top = '50%';
+                    heart.style.fontSize = (Math.random() * 2 + 1.5) + 'rem';
+                    heart.style.animation = 'float 3s ease-in-out forwards';
+                    document.body.appendChild(heart);
+                    
+                    // Remove heart after animation
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 3000);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
